@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末報告同儕評量</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+  // ★ 老師只需要改這一行：貼上 Apps Script「網頁應用程式網址」（以 /exec 結尾）
+  const API = '請貼上網址';
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.top{position:relative;padding:30px max(5vw,16px) 28px;overflow:hidden;text-align:center}
+.top svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top h1{position:relative;margin:0;font-weight:900;font-size:clamp(28px,6vw,42px);line-height:1.1;text-wrap:balance}
+.top p{position:relative;margin:8px 0 0;font-size:15px;font-weight:500}
+main{max-width:720px;margin:0 auto;padding:22px max(4vw,16px) 120px}
+button{font:inherit;min-height:44px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer}
+button.on,.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px 12px;border-radius:var(--r);border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+label{display:block;font-weight:500;margin:14px 0 6px}
+h2{font-size:22px;margin:6px 0 4px;line-height:1.3}
+.mut{color:var(--mut);font-size:14px}
+.note{background:var(--soft);border-radius:var(--r);padding:14px 16px;margin:12px 0}
+.grp{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-bottom:10px;padding:12px 16px 12px 12px}
+.grp::before{content:"";flex:none;width:46px;height:46px}
+.grp .c{flex:1}.grp b{font-size:17px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);background:#fff}
+.tag.ok{color:var(--ok);border-color:currentColor}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item .q{font-weight:700;font-size:17px}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.sc button{font:italic 800 24px/1 "Barlow Condensed",sans-serif;padding:6px 0}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom))}
+.bar div{max-width:720px;margin:0 auto;display:flex;gap:10px}.bar .pri{flex:1}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;z-index:9;max-width:90vw;text-align:center}
+.hide{display:none!important}
+/* 樣本 D：白橘 — 白底為主、活力橘當重點色 */
+:root{--bg:#fff;--ink:#22180f;--mut:#6b5d52;--line:#f1dfd0;--card:#fff;--acc:#c2410c;--soft:#fff1e6;--ok:#1d7a4a;--r:12px}
+.top{background:linear-gradient(135deg,#f97316 0%,#ea580c 100%);color:#fff;padding:34px max(5vw,16px) 46px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:#fff;clip-path:polygon(0 100%,100% 0,100% 100%)}
+.top h1{text-shadow:0 2px 0 rgba(124,45,18,.25)}
+.top p{display:inline-block;background:#fff;color:#9a3412;font-weight:700;padding:4px 14px;border-radius:99px}
+button{box-shadow:0 1px 0 rgba(194,65,12,.06)}
+button:not(.on):not(.pri):hover{border-color:#fdba74;background:#fff7ed}
+.grp{border:1.5px solid var(--line);border-left:6px solid #f97316}
+.grp::before{background:#ffedd5;border-radius:50%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c2410c%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202l2.5%207M16%202l-2.5%207%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2215%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M12%2012.5v5%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:26px}
+.tag{border-color:#fed7aa;color:#9a3412;background:#fff7ed}
+.tag.ok{background:#fff;color:var(--ok)}
+.item .q::before{content:"";display:inline-block;width:6px;height:18px;margin-right:10px;border-radius:3px;background:#f97316;vertical-align:-3px}
+.sc button:not(.on){background:#fff}
+.note{border-left:4px solid #f97316}
+.bar{border-top:3px solid #f97316}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff" fill-opacity=".12"><path d="M250 0h40L210 140h-40z"/><path d="M310 0h22L252 140h-22z"/><path d="M350 0h60v140H290z"/></g><circle cx="40" cy="20" r="46" fill="#fff" fill-opacity=".08"/></svg>
+<h1>期末報告同儕評量</h1><p>體育學原理 · 運動職涯分組報告</p>
+</header>
+<main id="app"><p class="mut">載入中…</p></main>
+<div class="bar hide" id="bar"><div><button id="back">返回</button><button class="pri" id="send">送出評分</button></div></div>
+<div class="toast hide" id="toast"></div>
+<script>
+(function(){
+var ITEMS=['內容紮實','有趣','吸引人','時間掌握','口頭報告流暢','對職涯的啟發'];
+var app=document.getElementById('app'),bar=document.getElementById('bar');
+var groups=[],me={},done={},view='list',cur=null,draft=null,busy=false;
+try{me=JSON.parse(localStorage.getItem('pe-me')||'{}')}catch(e){me={}}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.add('hide')},2800)}
+function find(n){for(var i=0;i<groups.length;i++)if(groups[i].name===n)return groups[i]}
+function get(q){return fetch(API+'?'+q).then(function(r){return r.json()})}
+
+function render(){
+  bar.classList.add('hide');
+  app.innerHTML=rateView();
+  if(view==='form')bar.classList.remove('hide');
+}
+function rateView(){
+  if(!groups.length)return '<div class="note">老師還沒有設定組別，請稍後再開啟。</div>';
+  if(!me.name||!me.sid||!find(me.group)||view==='me'){
+    var o='<option value="">請選擇</option>';groups.forEach(function(g){o+='<option value="'+esc(g.name)+'"'+(me.group===g.name?' selected':'')+'>'+esc(g.name+(g.career?' · '+g.career:''))+'</option>'});
+    return '<h2>先填你的資料</h2><p class="mut">這台手機只需填一次。你自己的組別不會出現在評分清單裡。</p>'+
+    '<label for="nm">姓名</label><input id="nm" value="'+esc(me.name)+'" autocomplete="name"><label for="sid">學號</label><input id="sid" value="'+esc(me.sid)+'">'+
+    '<label for="mg">我是哪一組</label><select id="mg">'+o+'</select><p><button class="pri" id="saveMe" style="width:100%">開始評分</button></p>';
+  }
+  if(view==='form'&&cur)return formView();
+  var list=groups.filter(function(g){return g.name!==me.group}),n=list.filter(function(g){return done[g.name]}).length;
+  return '<h2>'+esc(me.name)+'，請選擇要評分的組別</h2><p class="mut">已完成 '+n+' / '+list.length+' 組 · 送出後仍可再點進去修改 · <a href="#" id="editMe" style="color:inherit">不是我？修改資料</a></p>'+
+  list.map(function(g){return '<button class="grp" data-g="'+esc(g.name)+'"><span class="c"><b>'+esc(g.name)+'</b><br><span class="mut">'+esc(g.career)+'</span></span><span class="tag '+(done[g.name]?'ok':'')+'">'+(done[g.name]?'已評分':'未評分')+'</span></button>'}).join('');
+}
+function formView(){
+  var g=find(cur);
+  return '<h2>'+esc(g.name)+'</h2><p class="mut">'+esc(g.career)+'　每項 1 分（最低）到 5 分（最高）</p>'+
+  ITEMS.map(function(t,i){return '<div class="item"><div class="q">'+(i+1)+'. '+t+'</div><div class="sc">'+[1,2,3,4,5].map(function(n){return '<button data-i="'+i+'" data-n="'+n+'" class="'+(draft.s[i]===n?'on':'')+'" aria-pressed="'+(draft.s[i]===n)+'">'+n+'</button>'}).join('')+'</div><div class="ends"><span>待加強</span><span>非常好</span></div></div>'}).join('')+
+  '<div class="item" style="border:0"><div class="q">7. 本組報告最好的人</div>'+(g.members.length?'<div class="chips">'+g.members.map(function(m){return '<button data-best="'+esc(m)+'" class="'+(draft.best===m?'on':'')+'" aria-pressed="'+(draft.best===m)+'">'+esc(m)+'</button>'}).join('')+'</div>':'<p class="mut">老師尚未輸入這組的組員名單。</p>')+'</div>';
+}
+function loadDone(){if(!me.sid)return;get('action=done&sid='+encodeURIComponent(me.sid)).then(function(x){done={};(x.done||[]).forEach(function(n){done[n]=true});if(view==='list')render()}).catch(function(){})}
+
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button,a');if(!b)return;var d=b.dataset;
+  if(b.id==='editMe'){e.preventDefault();view='me';render();return}
+  if(b.id==='saveMe'){
+    var nm=document.getElementById('nm').value.trim(),sid=document.getElementById('sid').value.replace(/\s+/g,'').toUpperCase(),mg=document.getElementById('mg').value;
+    if(!nm||!sid||!mg){toast('請填寫姓名、學號並選擇組別');return}
+    var changed=sid!==me.sid;me={name:nm,sid:sid,group:mg};try{localStorage.setItem('pe-me',JSON.stringify(me))}catch(x){}
+    view='list';if(changed)done={};render();loadDone();return}
+  if(d.g){cur=d.g;draft={s:ITEMS.map(function(){return null}),best:''};view='form';try{history.pushState({f:1},'')}catch(x){}render();scrollTo(0,0);return}
+  var y=scrollY;
+  if(d.n){draft.s[+d.i]=+d.n;render();scrollTo(0,y);return}
+  if(d.best!=null){draft.best=d.best;render();scrollTo(0,y);return}
+});
+function toList(){view='list';render();scrollTo(0,0)}
+// 手機的「上一頁」鍵：在評分頁時回到組別清單，而不是離開網站
+addEventListener('popstate',function(){if(view==='form')toList()});
+function leaveForm(){if(history.state&&history.state.f)history.back();else toList()}
+document.getElementById('back').onclick=leaveForm;
+var send=document.getElementById('send');
+send.onclick=function(){
+  if(busy)return;
+  if(draft.s.some(function(v){return v==null})){toast('還有項目沒評分');return}
+  var g=find(cur);if(g.members.length&&!draft.best){toast('請選出本組報告最好的人');return}
+  busy=true;send.disabled=true;send.textContent='送出中…';
+  fetch(API,{method:'POST',body:JSON.stringify({name:me.name,sid:me.sid,group:me.group,target:cur,scores:draft.s,best:draft.best})})
+  .then(function(r){return r.json()})
+  .then(function(x){if(!x.ok)throw new Error(x.error||'送出失敗');done[cur]=true;toast('已送出 '+cur);leaveForm()})
+  .catch(function(err){toast(err&&err.name==='Error'&&err.message?err.message:'連線失敗，請再按一次送出')})
+  .then(function(){busy=false;send.disabled=false;send.textContent='送出評分'});
+};
+if(API.indexOf('https://script.google.com/')!==0){app.innerHTML='<div class="note">網站還沒設定完成：請老師在 index.html 裡貼上 Apps Script 網址。</div>';return}
+var tm=setTimeout(function(){if(!groups.length)app.innerHTML='<div class="note">連線較慢，請稍候或重新整理頁面。</div>'},12000);
+get('action=groups').then(function(x){clearTimeout(tm);groups=x.groups||[];render();loadDone()})
+.catch(function(){clearTimeout(tm);app.innerHTML='<div class="note">讀不到組別資料，請確認網路後重新整理。</div>'});
+})();
+</script>
+</body>
+</html>
